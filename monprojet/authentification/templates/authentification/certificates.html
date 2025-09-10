@@ -1,0 +1,72 @@
+<!-- templates/authentification/certificates.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Certificats</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .certificate-list {
+            list-style: none;
+            padding: 0;
+        }
+        .certificate-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mes Certificats</h1>
+
+        {% if certificates %}
+        <ul class="certificate-list">
+            {% for cert in certificates %}
+            <li class="certificate-item">
+                <div>
+                    <strong>{{ cert.titre }}</strong><br>
+                    {{ cert.date_obtention }}
+                </div>
+                <a href="{{ cert.fichier.url }}" class="btn" target="_blank">Télécharger</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>Vous n'avez aucun certificat pour le moment.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

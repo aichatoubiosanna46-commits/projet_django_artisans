@@ -1,0 +1,11 @@
+<h2>Cours disponibles</h2>
+
+{% if cours %}
+  <ul>
+    {% for c in cours %}
+      <li>{{ c.titre }} - <a href="{% url 'detail_cours' c.id %}">Voir le cours</a></li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Aucun cours disponible pour le moment.</p>
+{% endif %}

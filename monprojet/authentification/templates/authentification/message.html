@@ -1,0 +1,16 @@
+
+
+
+
+
+{% if messages %}
+  <div class="messages-overlay">
+    <div class="messages-box">
+      {% for message in messages %}
+        <p class="alert {{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+  </div>
+ 
+
+{% endif %}

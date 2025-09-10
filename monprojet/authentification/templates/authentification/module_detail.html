@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ module.titre }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .module-sequences {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .sequence-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .sequence-card h3 {
+            margin-top: 0;
+            color: #222;
+        }
+
+        .resources a {
+            display: inline-block;
+            margin-right: 10px;
+            margin-top: 5px;
+            text-decoration: none;
+            color: #007BFF;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .resources a:hover {
+            text-decoration: underline;
+        }
+
+        .cours-description {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f1f1f1;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ module.titre }}</h1>
+
+    <div class="module-sequences">
+        {% for seq_num, cours_list in sequences_dict %}
+            <div class="sequence-card">
+                <h2>Séquence {{ seq_num }}</h2>
+
+                {% for cours in cours_list %}
+                    <h3>{{ cours.titre }}</h3>
+                    <div class="resources">
+                        {% if cours.video %}
+                            <a href="{{ cours.video.url }}" target="_blank">Voir la vidéo</a>
+                        {% endif %}
+                        {% if cours.image %}
+                            <a href="{{ cours.image.url }}" target="_blank">Voir l'image</a>
+                        {% endif %}
+                        {% if cours.document %}
+                            <a href="{{ cours.document.url }}" target="_blank">Voir le PDF</a>
+                        {% endif %}
+                        {% if cours.description %}
+                            <a class="toggle-description">Voir le cours</a>
+                        {% endif %}
+                    </div>
+                    {% if cours.description %}
+                        <div class="cours-description">
+                            <p>{{ cours.description }}</p>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        // On ajoute un événement à tous les liens "Voir le cours"
+        document.querySelectorAll('.toggle-description').forEach(link => {
+            link.addEventListener('click', function() {
+                const desc = this.parentElement.nextElementSibling;
+                if(desc.style.display === 'none' || desc.style.display === '') {
+                    desc.style.display = 'block';
+                    this.textContent = 'Cacher le cours';
+                } else {
+                    desc.style.display = 'none';
+                    this.textContent = 'Voir le cours';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

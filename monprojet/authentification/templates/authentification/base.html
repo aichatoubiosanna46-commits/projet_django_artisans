@@ -1,0 +1,76 @@
+{% extends 'authentification/base.html' %}
+{% block content %}
+
+<h1>Mes cours en cours</h1>
+
+{% if cours_list %}
+  <div class="cours-container">
+    {% for cours in cours_list %}
+      <div class="cours-card">
+        <h2>{{ cours.titre }}</h2>
+        <p>{{ progression_dict.cours.id|default_if_none:"Leçon 0/0" }}</p>
+        <p>{{ progression_dict.cours.id.lecon_actuelle }}</p>
+        <p>Progression : {{ progression_dict.cours.id.progression }}%</p>
+
+        <a href="{% url 'cours_detail' slug=cours.slug %}" class="btn">
+          Continuer ▶
+        </a>
+
+        {% if progression_dict.cours.id.progression == 100 %}
+          <a href="{% url 'certificat' cours_id=cours.id %}" class="btn-certificat">Voir le certificat 🎓</a>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Vous n’avez pas encore de cours. Explorez les formations disponibles !</p>
+{% endif %}
+
+<style>
+.cours-container {
+  display: grid;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.cours-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.cours-card h2 {
+  margin-top: 0;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+}
+
+.btn-certificat {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 5px 10px;
+  background-color: #28a745;
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.btn-certificat:hover {
+  background-color: #218838;
+}
+</style>
+
+{% endblock %}

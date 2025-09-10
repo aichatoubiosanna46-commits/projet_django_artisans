@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  {% load static %}
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratik - Formation Artisanale</title>
+
+  <!-- Styles externes -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'styles/styles.css' %}">
+
+  <!-- Script Bootstrap -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js" defer></script>
+
+
+</head>
+
+<body>
+  <header class="main-header">
+    <nav class="navbar">
+      <a href="#" class="logo">Pra<span>tik</span></a>
+
+      <div class="menu-toggle" onclick="toggleMenu()">
+        <i class="fas fa-bars" id="hamburger-icon"></i>
+        <i class="fas fa-times" id="close-icon" style="display:none"></i>
+      </div>
+
+      <ul id="nav-links">
+        <li><a href="#">Accueil</a></li>
+        <li><a href="#formations">Formations</a></li>
+        <li><a href="#about">Contact</a></li>
+        <li><a href="#about">À propos</a></li>
+        <div class="nav-icons">
+          <div class="nav-icon">
+            <a href="#"><i class="fas fa-search"></i></a>
+          </div>
+          <div class="nav-icon">
+            <a href="{% url 'inscription' %}"><i class="fas fa-user"></i></a>
+          </div>
+        </div>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Slider section -->
+  <!-- ... (le reste de ton slider et contenu reste inchangé) ... -->
+   <section class="slider">
+    <div class="slider-container" id="sliderContainer">
+      <!-- Slide 1: Perlerie -->
+      <div class="slide">
+        <div class="slide-content">
+
+          <div class="slide-text">
+            <h2>Perlerie</h2>
+            <p>Créez des merveilles avec des perles, du simple bracelet aux accessoires élégants</p>
+          </div>   
+          <div class="slide-image">
+            <img src="{% static 'images/4.jpg' %}" alt="Perlerie" >
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Tricotage -->
+      <div class="slide">
+        <div class="slide-content">
+          <div class="slide-text">
+            <h2>Tricotage</h2>
+            <p>Transformez un fil en œuvre d'art avec nos modèles de tricot simples et modernes</p>
+          </div>
+          <div class="slide-image">
+            <img src="{% static 'images/tricot.jpg' %}" alt="Tricotage">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Pâtisserie -->
+      <div class="slide">
+        <div class="slide-content">
+          <div class="slide-text">
+            <h2>Pâtisserie</h2>
+            <p>Maîtrisez l'art de la pâtisserie artisanale et régalez vos proches</p>
+          </div>
+          <div class="slide-image">
+            <img src="{% static 'images/pa.jpg' %}" alt="Pâtisserie">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Couture -->
+      <div class="slide">
+        <div class="slide-content">
+          <div class="slide-text">
+            <h2>Couture</h2>
+            <p>Donnez vie à vos idées avec la couture, du sur-mesure au style personnel</p>
+          </div>
+          <div class="slide-image">
+            <img src="{%static 'images/cou.jpg' %}" alt="Couture">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Maquillage -->
+      <div class="slide">
+        <div class="slide-content">
+          <div class="slide-text">
+            <h2>Maquillage</h2>
+            <p>Sublimez la beauté avec des techniques de maquillage simples et professionnelles</p>
+          </div>
+          <div class="slide-image">
+            <img src="{% static 'images/mack.jpg' %}" alt="Maquillage">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Cosmétiques -->
+      <div class="slide">
+        <div class="slide-content">
+          <div class="slide-text">
+            <h2>Cosmétiques</h2>
+            <p>Apprenez à fabriquer des savons naturels, doux pour la peau et faits maison</p>
+          </div>
+          <div class="slide-image">
+            <img src="{% static 'images/sa.jpg' %}" alt="Cosmétiques">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 7: Restauration -->
+      <div class="slide">
+        <div class="slide-content">
+          <div class="slide-text">
+            <h2>Restauration</h2>
+            <p>Découvrez l'art de cuisiner des plats savoureux et faits avec passion</p>
+          </div>
+          <div class="slide-image">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&h=400&fit=crop" alt="Restauration">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 8: Photographie -->
+      <div class="slide">
+        <div class="slide-content">
+          <div class="slide-text">
+            <h2>Photographie</h2>
+            <p>Apprenez à capturer les plus beaux moments grâce à notre formation en photographie</p>
+          </div>
+          <div class="slide-image">
+            <img src="{% static 'images/pho.jpg' %}" alt="Photographie">
+          </div>
+        </div>
+      </div>
+    </div>
+        <div class="slider-nav" id="sliderNav"></div>
+    
+  </section>
+
+  <section id="formations" class="courses-section">
+    <div class="container">
+      <h2 class="section-title">Cours disponibles</h2>
+      <div class="courses-grid">
+        <div class="course-card">
+          <img src="{% static 'images/4.jpg' %}" alt="Perlerie">
+          <div class="course-info">
+            <h3>Perlerie</h3>
+            <a href="{% url 'connexion' %}"  class="course-btn">Commencer</a>
+          </div>
+        </div>
+        <div class="course-card">
+          <img src="{% static 'images/tricotage_2.jpg' %}" alt="Tricotage">
+          <div class="course-info">
+            <h3>Tricotage</h3>
+            <a href="{% url 'connexion' %}"  class="course-btn">Commencer</a>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="{% static 'images/patisserie_2.jpg' %}" alt="Pâtisserie">
+          <div class="course-info">
+            <h3>Pâtisserie</h3>
+            <a href="{% url 'connexion' %}"  class="course-btn">Commencer</a>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="{% static 'images/couture_2.jpg' %}" alt="Couture">
+          <div class="course-info">
+            <h3>Couture</h3>
+            <a href="{% url 'connexion' %}"  class="course-btn">Commencer</a>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="{% static 'images/maquilleuse_2.jpg' %}" alt="Maquillage">
+          <div class="course-info">
+            <h3>Maquillage</h3>
+            <a href="{% url 'connexion' %}"  class="course-btn">Commencer</a>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="{% static 'images/résine_1.jpg' %}" alt="Cosmétiques">
+          <div class="course-info">
+            <h3>Résine</h3>
+            <a href="{% url 'connexion' %}"  class="course-btn">Commencer</a>
+          </div>
+        </div>
+         <div class="course-card">
+          <img src="{% static 'images/sa.jpg' %}" alt="Savonnerie">
+          <div class="course-info">
+            <h3>Savonnerie</h3>
+            <a href="{% url 'connexion' %}"  class="course-btn">Commencer</a>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="{% static 'images/cuisine.jpg' %}" alt="Cuisine">
+          <div class="course-info">
+            <h3>Cuisine</h3>
+            <a href="{% url 'connexion' %}"  class="course-btn">Commencer</a>
+          </div>
+        </div>
+
+          <div class="course-card">
+          <img src="{% static 'images/photo_4.jpg' %}" alt="Photographie">
+          <div class="course-info">
+            <h3>Photographie</h3>
+          <a href="{% url 'connexion'  %}"  class="course-btn">Commencer</a>
+          </div>
+        </div>
+
+
+    
+  </section>
+
+  <section id="about" class="about-section">
+    <div class="about-content">
+      <h2>À propos de la plateforme Pratik</h2>
+      <p>
+        La plateforme <strong>Pratik</strong> est dédiée à la formation des artisans en ligne. 
+        Que vous soyez débutant ou confirmé, vous pouvez suivre des cours à votre rythme dans plusieurs domaines artisanaux :
+        perlerie, tricotage, pâtisserie, couture, maquillage, résine, savonnerie, cuisine et bien plus encore.
+      </p>
+      
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <h4>Email</h4>
+          <p>contact@pratik.com</p>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <h4>Téléphone</h4>
+          <p>+229 54 49 91 71</p>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-facebook"></i>
+          <h4>Facebook</h4>
+          <p>Pratik</p>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-youtube"></i>
+          <h4>Youtub</h4>
+          <p>Pratik</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Pratik. Tous droits réservés.</p>
+    </div>
+  </footer>
+    <!-- Script personnalisé -->
+     
+  <script src="{% static 'scripts/index.js' %}" >
+
+  </script>
+</body>
+</html>

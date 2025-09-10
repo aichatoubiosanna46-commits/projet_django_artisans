@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<title>Tableau de bord Formateur</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+  h1 { margin-bottom: 20px; }
+  .cards { display:flex; gap:20px; margin-bottom:30px; }
+  .card { background:#fff; padding:20px; border-radius:6px; flex:1; text-align:center; box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+  .section { margin-bottom:30px; }
+  .tp, .tp-submitted { padding:10px; margin-bottom:10px; border-radius:5px; display:flex; justify-content:space-between; align-items:center; }
+  .tp { background:#000; color:#fff; }
+  .tp-submitted { background:#fff; color:#000; }
+  button { padding:5px 10px; margin-left:5px; cursor:pointer; border:none; border-radius:4px; }
+  button.edit { background:#4CAF50; color:white; }
+  button.delete { background:#f44336; color:white; }
+  button.corrige { background:#007bff; color:white; }
+  .modal { display:none; position:fixed; z-index:1000; padding-top:100px; left:0; top:0; width:100%; height:100%; overflow:auto; background:rgba(0,0,0,0.4);}
+  .modal-content { background:#fff; margin:auto; padding:20px; border-radius:6px; width:400px; position:relative; }
+  .close { position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer; }
+  label { display:block; margin-top:10px; }
+  input, textarea { width:100%; padding:8px; margin-top:5px; box-sizing:border-box; }
+</style>
+</head>
+<body>
+
+<h1>Tableau de bord Formateur</h1>
+
+<!-- Carte TP à corriger -->
+<div class="cards">
+  <div class="card">
+    <h3>TP à corriger</h3>
+    <p><strong id="tp-a-corriger-count">0</strong></p>
+  </div>
+</div>
+
+<!-- Section TP créés par le formateur -->
+<div class="section">
+  <h2>📝 Travaux pratiques</h2>
+  <div id="tp-container"></div>
+  <button id="open-tp-modal">➕ Créer un nouveau TP</button>
+</div>
+
+<!-- MODAL TP -->
+<div id="tp-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-tp">&times;</span>
+    <h2>Créer un nouveau TP</h2>
+
+    <label for="tp-titre">Titre :</label>
+    <input type="text" id="tp-titre" placeholder="Ex: TP Bijoux créatifs">
+
+    <label for="tp-description">Description :</label>
+    <textarea id="tp-description" placeholder="Description du TP..." rows="4"></textarea>
+
+    <label for="tp-date">Date limite :</label>
+    <input type="date" id="tp-date">
+
+    <button id="publier-tp">Publier le TP</button>
+  </div>
+</div>
+
+<!-- Section TP soumis par les apprenants -->
+<div class="section">
+  <h2>TP soumis par les apprenants</h2>
+  <div id="tp-submitted-container"></div>
+</div>
+
+<script>
+  // ------------------ Gestion des modales ------------------
+  const tpModal = document.getElementById("tp-modal");
+  const openTpBtn = document.getElementById("open-tp-modal");
+  const closeTpBtn = document.querySelector(".close-tp");
+
+  openTpBtn.onclick = () => { tpModal.style.display = "block"; };
+  closeTpBtn.onclick = () => { tpModal.style.display = "none"; };
+  window.onclick = e => { if(e.target === tpModal) tpModal.style.display = "none"; };
+
+  // ------------------ LocalStorage ------------------
+  function sauvegarder(key, data){ localStorage.setItem(key, JSON.stringify(data)); }
+  function charger(key){ return JSON.parse(localStorage.getItem(key)) || []; }
+
+  // ------------------ TP créés par le formateur ------------------
+  const tpContainer = document.getElementById("tp-container");
+  let tps = charger("tps");
+
+  function afficherTP(){
+    tpContainer.innerHTML = "";
+    tps.forEach((tp,i)=>{
+      const div = document.createElement("div");
+      div.className = "tp";
+      div.innerHTML = `
+        <span>${tp.titre} - ${tp.date}</span>
+        <div>
+          <button class="edit">Modifier</button>
+          <button class="delete">Supprimer</button>
+        </div>
+      `;
+      div.querySelector(".edit").onclick = ()=>{
+        const nouveauTitre = prompt("Modifier le titre :", tp.titre);
+        if(nouveauTitre){
+          tps[i].titre = nouveauTitre;
+          sauvegarder("tps", tps);
+          afficherTP();
+        }
+      };
+      div.querySelector(".delete").onclick = ()=>{
+        if(confirm("Voulez-vous vraiment supprimer ce TP ?")){
+          tps.splice(i,1);
+          sauvegarder("tps", tps);
+          afficherTP();
+        }
+      };
+      tpContainer.appendChild(div);
+    });
+  }
+
+  document.getElementById("publier-tp").onclick = ()=>{
+    const titre = document.getElementById("tp-titre").value.trim();
+    const description = document.getElementById("tp-description").value.trim();
+    const date = document.getElementById("tp-date").value;
+
+    if(!titre || !description || !date){
+      alert("Veuillez remplir tous les champs.");
+      return;
+    }
+
+    tps.push({titre, description, date});
+    sauvegarder("tps", tps);
+    afficherTP();
+
+    document.getElementById("tp-titre").value = "";
+    document.getElementById("tp-description").value = "";
+    document.getElementById("tp-date").value = "";
+    tpModal.style.display = "none";
+  }
+
+  afficherTP(); // affichage initial
+
+  // ------------------ TP soumis par les apprenants ------------------
+  const tpSubmittedContainer = document.getElementById("tp-submitted-container");
+  const tpCountElement = document.getElementById("tp-a-corriger-count");
+
+  let tpSoumis = charger("tpSoumis"); // exemple : {titre, apprenant, corrige:false}
+
+  function afficherTPSoumis(){
+    tpSubmittedContainer.innerHTML = "";
+    tpSoumis.forEach((tp,index)=>{
+      if(!tp.corrige){
+        const div = document.createElement("div");
+        div.className = "tp-submitted";
+        div.innerHTML = `
+          <span>${tp.titre} par ${tp.apprenant}</span>
+          <button class="corrige">Marquer comme corrigé</button>
+        `;
+        div.querySelector("button").onclick = ()=>{
+          tp.corrige = true;
+          sauvegarder("tpSoumis", tpSoumis);
+          afficherTPSoumis();
+        };
+        tpSubmittedContainer.appendChild(div);
+      }
+    });
+
+    // Mettre à jour compteur TP à corriger
+    const nbNonCorriges = tpSoumis.filter(tp=>!tp.corrige).length;
+    tpCountElement.textContent = nbNonCorriges;
+  }
+
+  afficherTPSoumis();
+</script>
+
+</body>
+</html>

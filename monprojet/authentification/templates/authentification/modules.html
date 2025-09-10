@@ -1,0 +1,8 @@
+<h2>📦 Modules de formation : {{ type_formation|capfirst }}</h2>
+<ul>
+    {% for cours in cours_list %}
+        <li>{{ cours.titre }}</li>
+    {% empty %}
+        <li>Aucun module disponible pour cette formation.</li>
+    {% endfor %}
+</ul>

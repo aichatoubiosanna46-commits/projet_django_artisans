@@ -1,0 +1,133 @@
+    /* Reset & base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  background: #f8f8f8;
+  color: #333;
+}
+
+/* Layout */
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #2c3e50;
+  color: #fff;
+  padding: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+  color: #fff;
+  text-decoration: none;
+  display: block;
+  padding: 10px;
+  border-radius: 5px;
+  background: #34495e;
+}
+
+.sidebar ul li a:hover {
+  background: #1abc9c;
+}
+
+/* Main content */
+.main {
+  flex: 1;
+  padding: 40px;
+}
+
+.main h1 {
+  margin-bottom: 10px;
+}
+
+.main p {
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #555;
+}
+
+/* Modules grid */
+.modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.modules a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Card style */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: #18365d;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Icon */
+.icon {
+  font-size: 40px;
+  color: #777;
+}
+
+/* Progress */
+.progress {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  text-align: center;
+}
+
+.progress-circle {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #ccc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #555;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Title */
+.title {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #222;
+}

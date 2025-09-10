@@ -1,0 +1,79 @@
+<!-- templates/authentification/tp.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Travaux Pratiques</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .tp-list {
+            list-style: none;
+            padding: 0;
+        }
+        .tp-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: #2196F3;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <h2>Mes TP à rendre</h2>
+        <div id="tp-list"></div>
+      </section>
+      
+      <script>
+      const tpList = document.getElementById("tp-list");
+      let tps = JSON.parse(localStorage.getItem("tps")) || []; // TP publiés par le formateur
+      let tpSoumis = JSON.parse(localStorage.getItem("tpSoumis")) || [];
+      
+      // Affichage des TP à rendre
+      tps.forEach((tp,i)=>{
+        const div = document.createElement("div");
+        div.className="tp";
+        div.innerHTML = `<span>${tp.titre}</span> <button>Soumettre</button>`;
+        div.querySelector("button").onclick = ()=>{
+          const nom = prompt("Votre nom");
+          if(nom){
+            tpSoumis.push({titre: tp.titre, apprenant: nom, corrige:false});
+            localStorage.setItem("tpSoumis", JSON.stringify(tpSoumis));
+            alert("TP soumis !");
+          }
+        };
+        tpList.appendChild(div);
+      });
+      </script>
+
+

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Apprenant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a; --panel:#111827; --soft:#1f2937; --muted:#9ca3af; --text:#e5e7eb;
+      --primary:#22c55e; --accent:#38bdf8; --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; font-family:Inter,sans-serif; background:var(--bg); color:var(--text);}
+    body{
+      display:grid;
+      grid-template-rows:64px 1fr;
+      grid-template-columns:280px 1fr;
+      grid-template-areas:"sidebar header" "sidebar main";
+      gap:20px;
+      padding:20px;
+    }
+    header{grid-area:header; background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08); backdrop-filter:blur(6px); border-radius:var(--radius);
+      display:flex; align-items:center; justify-content:space-between; padding:10px 16px; box-shadow:var(--shadow);}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:700;}
+    .brand .logo{height:36px; width:36px; border-radius:12px; background:conic-gradient(from 180deg, var(--primary), var(--accent));
+      display:grid; place-items:center; box-shadow:0 6px 16px rgba(34,197,94,.45);}
+    main{grid-area:main; display:grid; gap:20px; align-content:start;}
+    aside{grid-area:sidebar; background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow);
+      display:flex; flex-direction:column; gap:14px;}
+    .user{display:flex; align-items:center; gap:12px; padding:10px; border-radius:14px; background:rgba(255,255,255,.04);}
+    .avatar{width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#3b82f6,#06b6d4); display:grid; place-items:center; font-weight:700;}
+    nav a{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; text-decoration:none; color:var(--text);}
+    nav a:hover{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.08);}
+    nav a.active{background:rgba(56,189,248,.12); border-color:rgba(56,189,248,.35);}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow);}
+    .btn{appearance:none; border:none; cursor:pointer; color:var(--text);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08); padding:10px 14px; border-radius:12px;}
+    .btn:hover{filter:brightness(1.1);}
+    .tag{font-size:12px; color:var(--muted);}
+    .tag.success{color:var(--primary);}
+    .tag.warn{color:#f59e0b;}
+    .cours-card, .tp-card{margin-bottom:12px;}
+    @media (max-width:860px){body{grid-template-columns:1fr; grid-template-rows:64px auto auto; grid-template-areas:"header" "main" "sidebar";} aside{order:3}}
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="user">
+      <div class="avatar">{{ user.username|slice:":2"|upper }}</div>
+    </div>
+    <nav>
+      <a href="#" class="active">🏠 Tableau de bord</a>
+      <a href="#cours-disponibles">📚 Cours disponibles</a>
+      <a href="#mes-cours">📚 Mes cours</a>
+      <a href="#tp-section">📝 Travaux pratiques</a>
+    </nav>
+  </aside>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="logo"><span>🧵</span></div>
+      <div>Espace Apprenant<div class="tag">Formations métiers d'artisanat</div></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="welcome card">
+        <h2>Bienvenue, {{ user.username }} 👋</h2>
+        <p>Voici tes cours et tes travaux pratiques à venir.</p>
+      </div>
+    </section>
+
+   <section id="cours-disponibles">
+  <h2>📚 Cours disponibles</h2>
+  {% if cours_disponibles %}
+    {% for cours in cours_disponibles %}
+      <div class="card cours-card">
+        <h3>{{ cours.titre }}</h3>
+        <form action="{% url 's_inscrire_cours' %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="cours_id" value="{{ cours.id }}">
+          <button type="submit">S’inscrire</button>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>Aucun cours disponible pour le moment.</p>
+  {% endif %}
+</section>
+
+
+    <!-- MES COURS -->
+    <section id="mes-cours">
+      <h2>📚 Mes cours</h2>
+      {% for item in cours_progression %}
+        <div class="card cours-card">
+          <h3>{{ item.cours.titre }}{% if item.cours.module %} – {{ item.cours.module.titre }}{% endif %}</h3>
+          {% if item.cours.est_disponible %}
+            <p>Leçon {{ item.lecon_actuelle }}/{{ item.cours.sequence }}</p>
+            <a href="{% url 'cours_detail' slug=item.cours.slug %}" class="btn">Continuer ▶</a>
+          {% else %}
+            <p class="tag warn">Ce cours n’est pas encore disponible.</p>
+          {% endif %}
+        </div>
+      {% empty %}
+        <p>Vous ne suivez encore aucun cours.</p>
+      {% endfor %}
+    </section>
+
+    <!-- TRAVAUX PRATIQUES -->
+    <section id="tp-section">
+      <h2>📝 Travaux pratiques</h2>
+      {% if tp_list %}
+        {% for tp in tp_list %}
+          <div class="card tp-card">
+            <h3>{{ tp.titre }}</h3>
+            <p>{{ tp.description }}</p>
+            <p>Date limite : {{ tp.date_limite }}</p>
+            {% if tp.id in tp_soumis_dict %}
+              <p class="tag success">TP soumis ✔</p>
+            {% else %}
+              <form action="{% url 'soumettre_tp' tp.id %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="file" name="fichier" required>
+                <button class="btn">⬆️ Envoyer le TP</button>
+              </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>Aucun TP publié pour le moment.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById('toggleSidebar');
+    const aside = document.querySelector('aside');
+    let collapsed = false;
+    if(btn){
+      btn.addEventListener('click', () => {
+        collapsed = !collapsed;
+        aside.style.display = collapsed ? 'none' : '';
+      });
+    }
+  </script>
+</body>
+</html>

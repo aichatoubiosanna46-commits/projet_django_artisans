@@ -1,0 +1,20 @@
+<section class="mes-cours" id="mes-cours">
+  <h2>Mes cours en cours</h2>
+
+  {% if cours_list %}
+    {% for cours in cours_list %}
+      <div class="cours-card">
+        <h3>{{ cours.titre }}{% if cours.module %} – {{ cours.module.titre }}{% endif %}</h3>
+        <p>Leçon {{ progression_dict[cours.id].lecon_actuelle }}/{{ cours.sequence }} · {{ cours.description|truncatechars:50 }}</p>
+        <p>Progression : {{ progression_dict[cours.id].pourcentage }}%</p>
+        <a href="{% url 'cours_detail' slug=cours.slug %}" class="btn">Continuer ▶</a>
+
+        {% if progression_dict[cours.id].pourcentage == 100 %}
+          <a href="{% url 'certificat' cours_id=cours.id %}" class="btn-certificat">Voir le certificat 🎓</a>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>Vous n’avez pas encore de cours.</p>
+  {% endif %}
+</section>

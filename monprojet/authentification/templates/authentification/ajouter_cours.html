@@ -1,0 +1,115 @@
+{% extends 'authentification/espace_formateur.html' %}
+ <style>
+ .message-center {
+    position: fixed;       /* pour rester visible même si on scrolle */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;         /* au-dessus des autres éléments */
+    text-align: center;
+}
+
+.message-box {
+    padding: 20px 30px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    animation: fadeout 4s forwards; /* disparaît après 4s */
+}
+
+.message-box.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.message-box.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+@keyframes fadeout {
+    0% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; display: none; }
+}
+
+.alert {
+  font-size: 18px;
+  color: #333;
+  margin: 0;
+}
+</style>
+
+{% block content %}
+{% if messages %}
+<div class="message-center">
+    {% for message in messages %}
+        <div class="message-box {% if message.tags %}{{ message.tags }}{% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+
+
+  <h1>Bienvenue dans l’espace formateur</h1>
+  <p>Gérez vos cours, suivez vos apprenants et partagez vos connaissances.</p>
+
+  
+  <div class="section">
+    <h2>🧭 Choisir le type de formation</h2>
+    <form method="POST" action="{% url 'ajouter_cours' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <label for="type_formation">Type de formation :</label>
+      <select name="type_formation" id="type_formation" required>
+        <option value="">-- Sélectionnez --</option>
+        <option value="perlerie">Perlerie</option>
+        <option value="tricotage">Tricotage</option>
+        <option value="patisserie">Patiserie</option>
+        <option value="savonnerie">Savonnerie</option>
+        <option value="photographie">Photographie</option>
+        <option value="couture">Couture</option>
+        <option value="mack-up">Mack-up</option>
+      </select>
+
+      <h2>📚 Ajouter un nouveau cours</h2>
+
+      <label for="titre_cours">Titre du cours :</label>
+      <input type="text" name="titre_cours" id="titre_cours" required>
+
+      <label for="description">Description :</label>
+      <textarea name="description" id="description" rows="4" required></textarea>
+
+      <label for="video">Ajouter une vidéo :</label>
+      <input type="file" name="video" id="video" accept="video/*">
+
+      <label for="image">Ajouter une image :</label>
+      <input type="file" name="image" id="image" accept="image/*">
+
+      <label for="document">Ajouter un document (PDF, etc.) :</label>
+      <input type="file" name="document" id="document" accept=".pdf,.doc,.docx">
+
+      {{ form.as_p }}
+
+      <button type="submit">📤 Publier le cours</button>
+    </form>
+  </div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const messages = document.querySelector('.messages');
+  if (messages) {
+    setTimeout(function() {
+      messages.style.display = 'none';
+    }, 3000); // 3 secondes
+  }
+});
+</script>
+{% endblock %}
+
+

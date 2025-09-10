@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Messagerie</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root{
+      --bg:#0f172a;          /* slate-900 */
+      --panel:#111827;       /* gray-900 */
+      --panel-2:#0b1224;     /* deep variant */
+      --soft:#1f2937;        /* gray-800 */
+      --muted:#9ca3af;       /* gray-400 */
+      --text:#e5e7eb;        /* gray-200 */
+      --primary:#22c55e;     /* green-500 */
+      --primary-2:#16a34a;   /* green-600 */
+      --accent:#38bdf8;      /* sky-400 */
+      --warning:#f59e0b;     /* amber-500 */
+      --danger:#ef4444;      /* red-500 */
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+
+        body {
+     margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% -10%, #1a2a4a 0%, transparent 60%),
+                  radial-gradient(800px 600px at 120% 20%, #0b1a38 0%, transparent 50%),
+                  var(--bg);
+      color:var(--text);
+    margin: 0;
+    padding: 0;
+    
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+
+        .chat-container {
+            max-width: 700px;
+            margin: auto;
+            background: var(--container-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 30px 20px;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chat-header h2 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .btn-retour {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-retour:hover {
+            background: #2c80b4;
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background: #00000033;
+        }
+
+        .chat-input {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .chat-input button {
+            padding: 12px 20px;
+            border: none;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .chat-input button:hover {
+            background: #2c80b4;
+        }
+
+        @media (max-width: 600px) {
+            .chat-container {
+                padding: 20px 15px;
+            }
+
+            .chat-input {
+                flex-direction: column;
+            }
+
+            .chat-input button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>💬 Discussion avec un expert</h2>
+            <a href="{% url 'espace_apprenant' %}" class="btn-retour">← Retour</a>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Votre message...">
+            <input type="file" id="chatImage" accept="image/*">
+            <button onclick="envoyerMessage()">Envoyer</button>
+        </div>
+    </div>
+
+    <script>
+        function envoyerMessage() {
+            const input = document.getElementById("chatInput");
+            const imageInput = document.getElementById("chatImage");
+            const messages = document.getElementById("chatMessages");
+
+            if (input.value.trim() !== "") {
+                const msg = document.createElement("div");
+                msg.textContent = "👤 Vous: " + input.value;
+                messages.appendChild(msg);
+                input.value = "";
+                messages.scrollTop = messages.scrollHeight;
+
+                setTimeout(() => {
+                    const reponse = document.createElement("div");
+                    reponse.textContent = "👨‍🏫 Expert: Merci pour votre message, je vous réponds...";
+                    messages.appendChild(reponse);
+                    messages.scrollTop = messages.scrollHeight;
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
